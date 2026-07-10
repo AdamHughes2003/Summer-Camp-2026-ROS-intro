@@ -195,7 +195,11 @@ def my_hand_function(ArrX, ArrY, ArrZ):
   # this is the data that will be sent to ros2
 
   # SENDING DATA TO ROS2 joint state publisher
-  server.send(str.encode(str(data_angles))) # this is the list of all the joint agles and is sent to ROS2 joint state publisher
+  #server.send(str.encode(str(data_angles))) # this is the list of all the joint agles and is sent to ROS2 joint state publisher
+  import json
+  server.send((json.dumps(data_angles) + "\n").encode())
+  
+
   #ORCA.send(str.encode(str(data_angles))) # this is the list of all coordinates to orca hand as well 
 
 #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -212,7 +216,10 @@ def my_hand_function(ArrX, ArrY, ArrZ):
 
 # For webcam input:
 width, height = 1280, 720
-cap = cv2.VideoCapture(0)
+#cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture("/home/e208-2026/SummerCamp/TestCase2.mp4")# For Video input
+
+
 cap.set(3, width)#for unity 
 cap.set(4, height)#fot unnity
 # TESTING UNITY COMMUNivation from this code...

@@ -1,0 +1,96 @@
+ngle0=DOT_prod(ArrX[0],ArrY[0],ArrZ[0],ArrX[5],ArrY[5],ArrZ[5]) # this is the angle of the pam in radians
+  data_angles.append(angle0) #(INDEX 0) Add the angle of the pam to the list of angles to send to  ros2
+  # Thumb is 1 to 4
+  
+  angle_thumb_0_1 = angle_at_joint_test( ArrX[1], ArrY[1], ArrZ[1],ArrX[0], ArrY[0], ArrZ[0]) # this is the angle of joint 1 in radians to send to   ros2
+  #angle_thumb_cmc = math.atan2(Y_dis_0_1, Z_dis_0_1) - angle0  # [1]
+  angle_thumb_1_2 = angle_at_joint_test( ArrX[2], ArrY[2], ArrZ[2],ArrX[1], ArrY[1], ArrZ[1],) # this is the angle of joint 1 in radians to send to ros2
+  # angle_thumb_mcp = math.atan2(Y_dis_1_2, Z_dis_1_2) - angle0  # [2]
+  #angle_thumb_2_3_Yaw = angle_at_joint_test(ArrX[1])#math.atan2(Y_dis_2_3, X_dis2_3) # [3]
+  angle_thumb_2_3  =angle_at_joint_test( ArrX[3], ArrY[3], ArrZ[3],ArrX[2], ArrY[2], ArrZ[2]) #math.atan2(Y_dis_2_3, Z_dis_2_3) - angle0  # [3]
+  angle_thumb_3_4 =angle_at_joint_test(  ArrX[4], ArrY[4], ArrZ[4],ArrX[3], ArrY[3], ArrZ[3] )# tip joint of thumb
+  
+  
+  
+  data_angles.append(angle_thumb_1_2) # index 1
+  data_angles.append(angle_thumb_2_3)   # index 2
+  #data_angles.append(-math.radians(angle_thumb3)) 
+  data_angles.append(angle_thumb_3_4)   # index 3  
+  angle5 = DOT_prod(ArrX[5],ArrY[5],ArrZ[5],ArrX[6],ArrY[6],ArrZ[6])-angle0
+  data_angles.append(angle5) # 4this is the angle of joint 5 in radians to send to  ros2
+
+  angle6 = DOT_prod(ArrX[6],ArrY[6],ArrZ[6],ArrX[7],ArrY[7],ArrZ[7])-angle0
+  data_angles.append(angle6) # 5:this is the angle of joint 6 in radians to send to  ros2
+  
+  angle7 = DOT_prod(ArrX[7],ArrY[7],ArrZ[7],ArrX[8],ArrY[8],ArrZ[8])-angle0
+  data_angles.append(angle7) #6: this is the angle of joint 7 in radians to send to  ros2
+  
+  
+  angle9 = DOT_prod(ArrX[9],ArrY[9],ArrZ[9],ArrX[10],ArrY[10],ArrZ[10])-angle0
+  data_angles.append(angle9) #7: this is the angle of joint 9 in radians to send to  ros2
+    
+
+  angle10 = DOT_prod(ArrX[10],ArrY[10],ArrZ[10],ArrX[11],ArrY[11],ArrZ[11])-angle0
+  data_angles.append(angle10) #8: this is the angle of joint 10 in radians to send to  ros2
+  
+  
+  angle11 = DOT_prod(ArrX[11],ArrY[11],ArrZ[11],ArrX[12],ArrY[12],ArrZ[12])-angle0
+  data_angles.append(angle11) #9: this is the angle of joint 11 in radians to send to  ros2
+      
+ 
+  angle13 = DOT_prod(ArrX[13],ArrY[13],ArrZ[13],ArrX[14],ArrY[14],ArrZ[14])-angle0
+  data_angles.append(angle13) #10: this is the angle of joint 13 in radians to send to  ros2
+  
+  
+  angle14 = DOT_prod(ArrX[14],ArrY[14],ArrZ[14],ArrX[15],ArrY[15],ArrZ[15])-angle0
+  data_angles.append(angle14) #11: this is the angle of joint 14 in radians to send to  ros2
+  
+  
+  angle15 = DOT_prod(ArrX[15],ArrY[15],ArrZ[15],ArrX[16],ArrY[16],ArrZ[16])-angle0
+  data_angles.append(angle15) #12: this is the angle of joint 15 in radians to send to  ros2
+  
+  angle17 = DOT_prod(ArrX[17],ArrY[17],ArrZ[17],ArrX[18],ArrY[18],ArrZ[18])-angle0
+  data_angles.append(angle17) #13: this is the angle of joint 17 in radians to send to  ros2
+  
+  
+  angle18 = DOT_prod(ArrX[18],ArrY[18],ArrZ[18],ArrX[19],ArrY[19],ArrZ[19])-angle0
+  data_angles.append(angle18) #14: this is the angle of joint 18 in radians to send to  ros2
+  
+    
+  angle19 = DOT_prod(ArrX[19],ArrY[19],ArrZ[19],ArrX[20],ArrY[20],ArrZ[20])-angle0
+  data_angles.append(angle19) #15: this is the angle of joint 19 in radians to send to  ros2
+  
+ 
+  data_angles.append(angle_thumb_0_1- math.radians(90)) #(16) this is the angle of the thumb in radians to send to unity and ros2
+  data_angles.append(DOT_prod_Side(ArrX[5], ArrY[5], ArrZ[6], ArrX[6], ArrY[6], ArrZ[6])-math.radians(90)) #(17) this is the angle of the hand in radians to send to ros2
+  data_angles.append(DOT_prod_Side(ArrX[9], ArrY[9], ArrZ[9], ArrX[10], ArrY[10], ArrZ[10])-math.radians(90)) #(18) this is the angle of the hand in radians to send to ros2
+  data_angles.append(DOT_prod_Side(ArrX[13], ArrY[13], ArrZ[13], ArrX[14], ArrY[14], ArrZ[14])-math.radians(90)) #(19) this is the angle of the hand in radians to send to  ros2
+  data_angles.append(DOT_prod_Side(ArrX[17], ArrY[17], ArrZ[17], ArrX[18], ArrY[18], ArrZ[18])-math.radians(90)) #(20) this is the angle of the hand in radians to send to  ros2
+
+  # Calculate the wrist YAW angle 
+  # angle_wrist_yaw = math.atan2(ArrY[17] - ArrY[5], ArrX[17] - ArrX[5])  # Calculate the wrist yaw angle in radians
+  # data_angles.append(angle_wrist_yaw)  # (21)
+  #CODE below works smooth no negative Angles Though------------------------------------
+  angle_wrist_yaw = DOT_prod_Side(ArrX[5], ArrY[5], ArrZ[5],ArrX[17], ArrY[17], ArrZ[17]) # this is the angle of the wrist yaw in radians to send to unity and ros2
+  data_angles.append(angle_wrist_yaw) #(21) this is the angle of the wrist yaw in radians to send to unity and ros2
+  
+
+
+  
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+  # this is the data that will be sent to ros2
+
+  # SENDING DATA TO ROS2 joint state publisher
+  server.send(str.encode(str(data_angles))) # this is the list of all the joint agles and is sent to ROS2 joint state publisher
+  #ORCA.send(str.encode(str(data_angles))) # this is the list of all coordinates to orca hand as well 
+
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+#AGLE OF THE JOINTS SOH CAH TOA
+
+  ArrX.clear()
+  ArrY.clear()
+  ArrZ.clear()

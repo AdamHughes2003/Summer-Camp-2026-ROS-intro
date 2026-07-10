@@ -12,8 +12,16 @@ def DOT_prod(x1, y1, z1, x2, y2, z2):
 
   Theta=math.acos(y / (math.sqrt((x*x + y*y + z*z))))
   return Theta
+#================================================================================================
+arrX = []
+arrY = []
+arrZ = []
+def my_hand_function(ArrX, ArrY, ArrZ):
+  data_angles = [] # this is the list of all angles in the hand 
 
 
+
+#======================================================
 
 # For webcam/video input:
 width, height = 1280, 720

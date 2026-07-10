@@ -18,6 +18,13 @@ arrY = []
 arrZ = []
 def my_hand_function(ArrX, ArrY, ArrZ):
   data_angles = [] # this is the list of all angles in the hand 
+  # ANGLE of palm
+  angle0=DOT_prod(ArrX[0],ArrY[0],ArrZ[0],ArrX[5],ArrY[5],ArrZ[5]) # this is the angle of the pam in radians
+  data_angles.append(angle0) #(INDEX 0) Add the angle of the pam to the list of angles to send to  ros2
+  angle5 = DOT_prod(ArrX[5],ArrY[5],ArrZ[5],ArrX[6],ArrY[6],ArrZ[6])-angle0
+  data_angles.append(angle5) # 4this is the angle of joint 5 in radians to send to  ros2
+
+
 
 
 

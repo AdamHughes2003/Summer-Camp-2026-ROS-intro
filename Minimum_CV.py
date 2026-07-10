@@ -62,6 +62,7 @@ with mp_hands.Hands(
     image.flags.writeable = True
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
 
+    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     data=[]
     if results.multi_hand_landmarks:
       for hand_landmarks in results.multi_hand_landmarks:
@@ -78,6 +79,7 @@ with mp_hands.Hands(
                 #print(cx, cy)
                 #print (ids, cx, cy, cz)
                 data.extend([cx*width,height-(cy*height), cz]) # this is the list of all coordinates of the hand in the format [x0, y0, z0, x1, y1, z1, ..., x20, y20, z20]
+        #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 
     cv2.imshow('MediaPipe Hands', image)

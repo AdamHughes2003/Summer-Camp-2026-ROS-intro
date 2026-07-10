@@ -1,0 +1,4 @@
+For every joint in the diagram, fill in this formula in the code (one after another), you have two examples already and the format is:
+
+angleA = DOT_prod(ArrX[A],ArrY[A],ArrZ[A],ArrX[B],ArrY[B],ArrZ[B])-angle0
+data_angles.append(angleA)

@@ -5,35 +5,29 @@ mp_hands = mp.solutions.hands
 import math
 import numpy as np
 
-def DOT_prod(x1, y1, z1, x2, y2, z2):
-  x= x2 - x1
-  y= y2 - y1
-  z= z2 - z1
-
+# -- ✖️ dot product of vector ✖️ --
+def DOT_prod(x1, y1, z1,  x2, y2, z2):
+  x = x2 - x1
+  y = y2 - y1
+  z = z2 - z1
   Theta=math.acos(y / (math.sqrt((x*x + y*y + z*z))))
   return Theta
-#================================================================================================
+
+# -- 👍 hand func 👍 --
 arrX = []
 arrY = []
 arrZ = []
-def my_hand_function(ArrX, ArrY, ArrZ):
-  data_angles = [] # this is the list of all angles in the hand 
-  # ANGLE of palm
-  angle0=DOT_prod(ArrX[0],ArrY[0],ArrZ[0],ArrX[5],ArrY[5],ArrZ[5]) # this is the angle of the pam in radians
+def my_hand_function(arrX, arrY, arrZ):
+  data_angles = []
+  angle0 = DOT_prod(ArrX[0],ArrY[0],ArrZ[0],ArrX[5],ArrY[5],ArrZ[5]) # this is the angle of the pam in radians
   data_angles.append(angle0) #(INDEX 0) Add the angle of the pam to the list of angles to send to  ros2
   angle5 = DOT_prod(ArrX[5],ArrY[5],ArrZ[5],ArrX[6],ArrY[6],ArrZ[6])-angle0
   data_angles.append(angle5) # 4this is the angle of joint 5 in radians to send to  ros2
 
-
-
-
-
-#======================================================
-
-# For webcam/video input:
+# -- 📸 For webcam/video input 📸 --
 width, height = 1280, 720
 #cap = cv2.VideoCapture(0)# For the WEBCAM input
-cap = cv2.VideoCapture("C:\\Users\\dog20\\OneDrive\\Pictures\\Camera Roll\\WIN_20260616_12_26_12_Pro.mp4")# For Video input
+cap = cv2.VideoCapture("/home/e208-2026/SummerCamp/TestCase2.mp4")# For Video input
 cap.set(3, width)
 cap.set(4, height)
 
@@ -47,18 +41,16 @@ with mp_hands.Hands(
     success, image = cap.read()
     if not success:
       print("Ignoring empty camera frame.")
-      # If loading a video, use 'break' instead of 'continue'.
+      # -- ⏳ If loading a video, use 'break' instead of 'continue'. ⏳ --
       continue
 
-    # Flip the image horizontally for a later selfie-view display, and convert
-    # the BGR image to RGB.
+    # -- 🖼️ Flip the image horizontally for a later selfie-view display, and convert the BGR image to RGB. 🖼️ --
     image = cv2.cvtColor(cv2.flip(image, 1), cv2.COLOR_BGR2RGB)
-    # To improve performance, optionally mark the image as not writeable to
-    # pass by reference.
+    # -- 🥀 To improve performance, optionally mark the image as not writeable to pass by reference. 🥀 --
     image.flags.writeable = False
     results = hands.process(image)
     image_height, image_width, _ = image.shape
-    # Draw the hand annotations on the image.
+    # -- 🤚 Draw the hand annotations on the image. 🤚 --
     image.flags.writeable = True
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     

@@ -69,7 +69,16 @@ with mp_hands.Hands(
             # lmList = hand["lmList"]  # List of 21 Landmark points
             # print(lmList)    
             for ids, landmrk in enumerate(hand_landmarks.landmark):
-                print(ids, landmrk)
+                #print(ids, landmrk)
+                cx, cy, cz = landmrk.x , landmrk.y, landmrk.z
+                arrX.append(cx)
+                arrY.append(height - cy)
+                arrZ.append(cz)
+                #print(cx, cy)
+                #print (ids, cx, cy, cz)
+                data.extend([cx*width,height-(cy*height), cz]) # this is the list of all coordinates of the hand in the format [x0, y0, z0, x1, y1, z1, ..., x20, y20, z20]
+
+
     cv2.imshow('MediaPipe Hands', image)
     
     if cv2.waitKey(1) & 0xFF == 27:
